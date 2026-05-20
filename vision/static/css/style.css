@@ -1,0 +1,219 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --green-light: #10b981;
+    --red-light: #ef4444;
+    --alert: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.navbar h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--green-light);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--green-light);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.pulse {
+    animation: pulsate 1.5s infinite;
+}
+
+@keyframes pulsate {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+}
+
+.video-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-container {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid #334155;
+}
+
+.video-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.video-controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#video-upload {
+    display: none;
+}
+
+.btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #2563eb;
+}
+
+.btn:disabled {
+    background: #475569;
+    cursor: not-allowed;
+}
+
+.data-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.lanes-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.lane-card {
+    background: #334155;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.lane-card h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.light-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #1e293b;
+    transition: all 0.3s ease;
+}
+
+.light-box.green {
+    background: var(--green-light);
+    box-shadow: 0 0 20px var(--green-light);
+}
+
+.light-box.red {
+    background: var(--red-light);
+    box-shadow: 0 0 20px var(--red-light);
+}
+
+.vehicle-count {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.alert-banner {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid var(--red-light);
+    color: var(--red-light);
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    animation: flash 1s infinite;
+}
+
+.alert-banner.hidden {
+    display: none;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@media (max-width: 1024px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}

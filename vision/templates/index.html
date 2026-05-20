@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Corridor Traffic Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <h1>🚨 Green Corridor Traffic AI</h1>
+        <div class="status-indicator">
+            <span class="dot pulse"></span> Live Monitoring
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="video-section card">
+            <h2>Real-Time Traffic Feed</h2>
+            <div class="video-container">
+                <img src="{{ url_for('video_feed') }}" alt="Live Traffic Feed">
+            </div>
+            <div class="video-controls">
+                <label for="video-upload" class="btn">Upload Video</label>
+                <input type="file" id="video-upload" accept="video/mp4,video/x-m4v,video/*">
+                <button id="webcam-btn" class="btn">Use Webcam</button>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <div class="metrics-card card" style="display: flex; justify-content: space-around; text-align: center; margin-bottom: 20px;">
+                <div>
+                    <h3 style="color: var(--text-muted); font-size: 0.9rem;">Real-time FPS</h3>
+                    <div id="fps-val" style="font-size: 1.5rem; font-weight: bold; color: var(--accent);">0</div>
+                </div>
+                <div>
+                    <h3 style="color: var(--text-muted); font-size: 0.9rem;">Pixels Analyzed / Sec</h3>
+                    <div id="pixels-val" style="font-size: 1.5rem; font-weight: bold; color: var(--green-light);">0</div>
+                </div>
+            </div>
+
+            <div class="traffic-lights-card card">
+                <h2>Lane Status</h2>
+                <div class="lanes-container" id="lanes-container">
+                    <!-- Lanes generated via JS -->
+                </div>
+            </div>
+
+            <div class="chart-card card">
+                <h2>Traffic Density Analysis</h2>
+                <canvas id="trafficChart"></canvas>
+            </div>
+
+            <div id="ambulance-alert" class="alert-banner hidden">
+                ⚠️ AMBULANCE DETECTED - GREEN CORRIDOR ACTIVE ⚠️
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
