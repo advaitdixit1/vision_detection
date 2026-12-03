@@ -4,4 +4,4 @@ yolo26 used
 
 
 the data set was bad picked from roboflow 
-identifies AUTO rickshaw instead of ambulance 🤣 , sorry
+identifies AUTO rickshaw instead of ambulance, 
